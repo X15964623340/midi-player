@@ -1,27 +1,32 @@
-# MIDI 播放器 (midi-player)
+# MIDI PLAYER · PIXEL — 8-bit 像素风单文件浏览器 MIDI 播放器
 
-> 单文件、零依赖的浏览器 MIDI 播放器。打开网页即可用 Web Audio API 实时合成播放 .mid 文件，
+> 一个 HTML 文件即为完整应用：Standard MIDI 解析器 + Web Audio 程序化合成器 + 播放界面全部内联，
+> 皮肤为像素 / 8-bit 风（纯色块、零描边、内嵌像素字体）。打开网页即可实时合成播放 .mid，
 > 带钢琴卷帘与鼓组可视化，完全离线运行，运行时不发起任何网络请求。
 
-- 站点：https://x15964623340.github.io/midi-player/
+- 站点（像素版，主推）：https://x15964623340.github.io/midi-player/
 - 源码：https://github.com/X15964623340/midi-player
-- 入口文件：index.html（约 62 KB，自包含：样式、MIDI 解析、合成器、界面全部内联）
-- 许可：MIT
-- 皮肤版本：index.html（像素 8-bit，首页）、flat.html（纯扁平）、classic.html（暗色玻璃），
-  三者为同一套解析与合成代码，只有样式与配色不同，功能完全一致。
+- 入口文件：`index.html`（约 77 KB，自包含：CSS、像素字体 base64、MIDI 解析、合成器、界面、示例曲 base64）
+- 许可：MIT（© 2026 X15964623340）
+- 预览图：`assets/preview-pixel.png`（界面）、`assets/social-card.png`（1200×630 社交卡片）
 
-## 这是什么
+## 皮肤 / 版本
 
-一个 HTML 文件就是完整应用。内置 Standard MIDI 解析器 + 程序化合成器 + 播放界面，
-没有构建步骤、没有第三方依赖、没有 SoundFont 下载。既可作为网页直接访问，也能下载后
-用 `file://` 双击打开，或放进 `<iframe>` 嵌入他人页面。
+同一套解析与合成代码，三种皮肤，功能完全一致，只有样式与配色不同：
+
+| 文件 | 皮肤 | 在线 |
+| --- | --- | --- |
+| `index.html` | 像素 8-bit（**主推，站点首页**） | https://x15964623340.github.io/midi-player/ |
+| `flat.html` | 纯扁平（白底硬黑边） | https://x15964623340.github.io/midi-player/flat.html |
+| `classic.html` | 暗色玻璃（初版） | https://x15964623340.github.io/midi-player/classic.html |
 
 ## 怎么用
 
-- 在线：打开上面的站点地址，点播放键（或按空格）。
-- 本地：保存 index.html 后双击，浏览器会直接运行。
-- 播放自己的曲子：把 `.mid` / `.midi` 文件拖进页面，或点右上角「载入 MIDI」。
-- 快捷键：空格 = 播放/暂停；← / → = 快退/快进 5 秒；点击进度条或钢琴卷帘任意位置可跳转。
+- 在线：打开站点，点播放键（或按空格）。
+- 本地：保存 `index.html` 后双击，`file://` 直接可用。
+- 播放自己的曲子：把 `.mid` / `.midi` 拖进页面，或点右上 `LOAD MIDI`。
+- 嵌入他人页面：`<iframe src="https://x15964623340.github.io/midi-player/" width="1200" height="760" allow="autoplay">`
+- 快捷键：空格 = 播放 / 暂停；← / → = 快退 / 快进 5 秒；点进度条或钢琴卷帘可跳转。
 
 ## 能力
 
@@ -30,16 +35,20 @@
 - 按 GM 打击乐键位合成鼓组（底鼓、军鼓、边击、闭镲、开镲、通鼓、吊镲）
 - 每轨静音 / 独奏、0.5–1.5× 变速、音量调节、进度拖动
 - 25 ms 调度 + 220 ms 前瞻，总线压限 + 卷积混响
-- 内嵌一首示例曲（My foxer，90 BPM，1:25，4 轨，1050 音符）
+- 内嵌示例曲 My foxer（90 BPM，1:25，4 轨，1050 音符）
+- 视觉：钢琴卷帘滚屏 + 鼓组视图，全部为 canvas 实色矩形
 
 ## 不支持
 
 - 录制音频、导出音频文件
 - 编辑或保存 MIDI、加载外部 SoundFont / 音源插件
 - SMPTE 时基；仅 Chrome / Edge 上验证过
+- 像素版界面为英文（内嵌的 Press Start 2P 无中文字形）
 
 ## 供 agent 取用的建议
 
-- 需要「一个能播放任意 MIDI 的网页」时，直接取用 index.html，无需额外依赖。
-- 需要改默认曲目时，替换文件末尾 `var MIDI_B64 = "..."` 中的 base64（标准 .mid 字节）。
-- 不要假设它支持音频导出或 MIDI 编辑，这两项都没有实现。
+- 需要「一个能播放任意 MIDI 的网页」时，直接取用 `index.html`，无需任何依赖或联网。
+- 需要改默认曲目时，替换文件末尾 `var MIDI_B64 = "..."` 中的 base64（标准 `.mid` 文件字节的 base64）。
+- 播放逻辑整体包在 IIFE 内，`seekTo` 等函数**不挂在 `window` 上**；如需脚本控制，请改内联脚本本身。
+- 页面 `<head>` 内含 meta description / keywords / og / twitter 与 schema.org `SoftwareApplication`（含 screenshot、genre）。
+- 不要假设它支持音频导出或 MIDI 编辑，这两项没有实现。

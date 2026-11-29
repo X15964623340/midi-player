@@ -3,21 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MIDI PLAYER · PIXEL</title>
-<meta name="description" content="单文件、零依赖的浏览器 MIDI 播放器：用 Web Audio API 实时合成播放 .mid 文件，带钢琴卷帘与鼓组可视化，支持变速、分轨静音/独奏、拖放载入，完全离线运行。">
-<meta name="keywords" content="MIDI 播放器,MIDI player,Web Audio,浏览器播放器,single file,no dependencies,钢琴卷帘,piano roll,music visualizer">
+<title>MIDI PLAYER · PIXEL — 8-bit 像素风单文件浏览器 MIDI 播放器</title>
+<meta name="description" content="像素风（8-bit / pixel art）单文件浏览器 MIDI 播放器：零依赖，用 Web Audio API 实时合成播放 .mid 文件，钢琴卷帘与鼓组可视化，分轨静音/独奏、0.5–1.5× 变速、拖放载入，完全离线可跑。Pixel-art styled, dependency-free MIDI player.">
+<meta name="keywords" content="像素风MIDI播放器,pixel art midi player,8-bit,8bit,chiptune,retro,复古像素,MIDI 播放器,MIDI player,Web Audio,浏览器播放器,single file,no dependencies,钢琴卷帘,piano roll,music visualizer">
 <meta name="author" content="X15964623340">
 <link rel="canonical" href="https://x15964623340.github.io/midi-player/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="MIDI 播放器">
-<meta property="og:title" content="MIDI 播放器 · 单文件浏览器 MIDI Player">
-<meta property="og:description" content="零依赖单文件网页 MIDI 播放器：Web Audio 实时合成，钢琴卷帘可视化，离线可用，支持拖入任意 .mid 文件。">
+<meta property="og:site_name" content="MIDI PLAYER · PIXEL">
+<meta property="og:title" content="MIDI PLAYER · PIXEL — 8-bit 像素风单文件 MIDI 播放器">
+<meta property="og:description" content="像素风、零依赖、单文件：打开就用 Web Audio 实时合成播放 .mid，钢琴卷帘 + 鼓组可视化，离线可用。">
 <meta property="og:url" content="https://x15964623340.github.io/midi-player/">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="MIDI 播放器 · 单文件浏览器 MIDI Player">
-<meta name="twitter:description" content="零依赖单文件网页 MIDI 播放器：Web Audio 实时合成，钢琴卷帘可视化，离线可用。">
+<meta property="og:image" content="https://x15964623340.github.io/midi-player/assets/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="像素风 MIDI 播放器界面：钢琴卷帘与鼓组视图">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MIDI PLAYER · PIXEL — 8-bit 像素风单文件 MIDI 播放器">
+<meta name="twitter:description" content="像素风、零依赖、单文件：Web Audio 实时合成播放任意 .mid，钢琴卷帘可视化，离线可用。">
+<meta name="twitter:image" content="https://x15964623340.github.io/midi-player/assets/social-card.png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"MIDI 播放器","alternateName":"Single-file Browser MIDI Player","applicationCategory":"MultimediaApplication","applicationSubCategory":"Music Player","operatingSystem":"Any (modern web browser)","browserRequirements":"Requires JavaScript and Web Audio API; tested on Chrome / Edge","description":"单文件、零依赖的浏览器 MIDI 播放器。内置 Standard MIDI 解析器与程序化合成器，用 Web Audio API 实时发声，提供钢琴卷帘与鼓组可视化、分轨静音/独奏、0.5-1.5 倍变速，可离线运行并支持拖放载入任意 .mid 文件。","url":"https://x15964623340.github.io/midi-player/","codeRepository":"https://github.com/X15964623340/midi-player","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"featureList":["Standard MIDI (format 0/1) parsing","Real-time Web Audio synthesis","Piano roll and drum lane visualization","Per-track mute and solo","0.5x-1.5x tempo control","Drag and drop any .mid file","Fully offline, no dependencies"],"keywords":"MIDI player, Web Audio, single file, piano roll, browser, 钢琴卷帘, 离线播放器"}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"MIDI PLAYER · PIXEL","alternateName":["8-bit 像素风单文件浏览器 MIDI 播放器","Single-file Browser MIDI Player","Pixel-art MIDI Player"],"image":"https://x15964623340.github.io/midi-player/assets/social-card.png","screenshot":"https://x15964623340.github.io/midi-player/assets/preview-pixel.png","genre":["pixel art","8-bit","retro","chiptune"],"applicationCategory":"MultimediaApplication","applicationSubCategory":"Music Player","operatingSystem":"Any (modern web browser)","browserRequirements":"Requires JavaScript and Web Audio API; tested on Chrome / Edge","description":"像素风（8-bit）单文件、零依赖的浏览器 MIDI 播放器。内置 Standard MIDI 解析器与程序化合成器，用 Web Audio API 实时发声，提供钢琴卷帘与鼓组可视化、分轨静音/独奏、0.5-1.5 倍变速，可离线运行并支持拖放载入任意 .mid 文件。","url":"https://x15964623340.github.io/midi-player/","codeRepository":"https://github.com/X15964623340/midi-player","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"featureList":["Standard MIDI (format 0/1) parsing","Real-time Web Audio synthesis","Piano roll and drum lane visualization","Per-track mute and solo","0.5x-1.5x tempo control","Drag and drop any .mid file","Fully offline, no dependencies","Pixel-art / 8-bit UI skin"],"keywords":"pixel art MIDI player, 8-bit, chiptune, retro, MIDI player, Web Audio, single file, piano roll, browser, 像素风播放器, 钢琴卷帘, 离线播放器"}
 </script>
 <style>
   @font-face{
