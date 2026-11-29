@@ -10,6 +10,16 @@ no network requests at runtime.
 - 本地使用 / Local: 下载 `index.html` 双击打开即可（`file://` 也能正常工作）
 - 机器可读说明 / Machine-readable: [`llms.txt`](./llms.txt)
 
+## 样式版本
+
+同一套解析与合成代码，三种皮肤，功能完全一致：
+
+| 文件 | 皮肤 | 说明 |
+| --- | --- | --- |
+| `index.html` | 像素 / 8-bit | 站点首页。内嵌 Press Start 2P 像素字体，纯实色块、零描边，界面文案为英文 |
+| `flat.html` | 纯扁平 | 白纸底 + 硬黑边 + 单一强调色，直角、无渐变阴影 |
+| `classic.html` | 暗色玻璃 | 初版，深色底、渐变与发光 |
+
 ## 快速开始
 
 ```text
@@ -39,7 +49,9 @@ MIDI 数据以 base64 内嵌在 `index.html` 里，因此单个文件即可独�
 ## 目录结构
 
 ```text
-index.html      # 全部内容：样式 + MIDI 解析 + 合成器 + 播放界面（约 62 KB）
+index.html      # 像素版：样式 + MIDI 解析 + 合成器 + 播放界面（自包含）
+flat.html       # 纯扁平版，同一套代码换皮
+classic.html    # 暗色玻璃版（初版）
 README.md       # 本文件
 llms.txt        # 面向 AI agent / 爬虫的能力与用法说明
 LICENSE         # MIT

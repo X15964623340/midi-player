@@ -7,6 +7,8 @@
 - 源码：https://github.com/X15964623340/midi-player
 - 入口文件：index.html（约 62 KB，自包含：样式、MIDI 解析、合成器、界面全部内联）
 - 许可：MIT
+- 皮肤版本：index.html（像素 8-bit，首页）、flat.html（纯扁平）、classic.html（暗色玻璃），
+  三者为同一套解析与合成代码，只有样式与配色不同，功能完全一致。
 
 ## 这是什么
 
